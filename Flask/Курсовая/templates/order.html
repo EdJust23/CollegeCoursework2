@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container">
+    <div class="row justify-content-center my-4">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h1 class="text-center">Новый заказ "{{ item.name }}"</h1>
+          </div>
+          <div class="card-body">
+	    {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="alert alert-info">
+                  <ul>
+                    {% for message in messages %}
+                      <li>{{ message }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endif %}
+            {% endwith %}
+            <form method="post">
+              <div class="form-group">
+                <label for="quantity">Количество:</label>
+                <input type="number" class="form-control" id="quantity" name="quantity" required>
+              </div>
+	      <div class="form-group">
+                <label for="address">Адрес:</label>
+                <textarea class="form-control" id="address" name="address" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="date">Дата заказа: &emsp;&emsp;&emsp;&emsp;{{ date }}</label>
+              </div>
+              <button type="submit" class="btn btn-primary mt-5">Заказать</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Информация о доставке</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Информация о доставке</h1>
+        <form id="receiptForm">
+            <label for="client_name">Имя клиента: {{ client_name }}</label>
+
+            <label for="product">Продукт: {{ product }}</label>
+
+            <label for="track_number">Трек-номер: {{ track_number }}</label>
+
+            <label for="payment_method">Способ оплаты: постоплата</label>
+
+            <label for="delivery_date">Приблизительное время доставки: {{ delivery_date }}</label>
+
+	    <label for="overall">Общая сумма: {{ overall }}</label>
+
+            <!-- Buttons side by side -->
+            <div class="button-container">
+                <button type="button" id="generateButton" onclick="generateReceipt()">Сгенерировать чек</button>
+                <button type="button" id="downloadButton" onclick="downloadReceipt()" style="display: none;">Загрузить как PDF</button>
+            </div>
+        </form>
+
+        <!-- Receipt display area -->
+        <div id="receiptOutput"></div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

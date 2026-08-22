@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Онлайн-магазин LEGO{% endblock %}
+
+{% block content %}
+  {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="alert alert-info">
+                  <ul>
+                    {% for message in messages %}
+                      <li>{{ message }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endif %}
+            {% endwith %}
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <h1 class="my-4" align="center">Добро пожаловать!</h1>
+      <ul class="list-group">
+        {% for item in items %}
+          <li class="list-group-item">
+            <div class="row">
+              <div class="col-md-8">
+                <h5>{{ item.name }}</h5>
+		<p>Тематика: {{ item.subject }}</p>
+                <p>{{ item.type }}</p>
+		<p>Частей: {{ item.parts }}&nbsp;&emsp;&emsp;Возрастная категория: {{ item.category }}</p>
+              </div>
+              <div class="col-md-4">
+                <p class="text-end">Цена: {{ item.price }} руб.</p> 
+		<p class="text-end">В наличии: {{ item.quantity }} шт.</p>
+		{% if user_level == 1 %}
+		<a href="{{ url_for('order', item_id=item.id) }}" class="btn btn-primary" style="position: absolute; bottom: 25px; right: 15px;">Купить</a>
+		{% elif user_level == 2 %}
+		<a href="{{ url_for('edit', item_id=item.id) }}" class="btn btn-success" style="position: absolute; bottom: 50px; right: 15px;">Редактировать</a>
+		<a href="{{ url_for('delete', item_id=item.id) }}" class="btn btn-danger" style="position: absolute; bottom: 5px; right: 15px;">Удалить</a>
+		{% endif %}
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock %}
